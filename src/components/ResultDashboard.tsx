@@ -12,13 +12,13 @@ import type { Recommendation } from "@/lib/types";
 type Recommended = Extract<Recommendation, { status: "recommended" }>;
 
 export function ResultDashboard({ recommendation, onRestart }: { recommendation: Recommended; onRestart: () => void }) {
-  const { answers, offer, sessions, inductionNote } = recommendation;
+  const { answers, offer, sessions, inductionNote, tabacProfile } = recommendation;
 
   return (
     <div className="mx-auto max-w-5xl space-y-24 md:space-y-32">
       <Summary answers={answers} offer={offer} sessionCount={sessions.length} />
 
-      <Roadmap sessions={sessions} inductionNote={inductionNote} />
+      <Roadmap sessions={sessions} inductionNote={inductionNote} tabacProfile={tabacProfile} />
 
       <section aria-label="Écouter et se rassurer" className="grid gap-12 md:grid-cols-[1.1fr_1fr] md:gap-16">
         <div className="space-y-6">

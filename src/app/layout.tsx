@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s · HypHyp",
   },
   description:
-    "Des séances audio d’auto-hypnose ericksonienne, choisies à partir d’un court bilan. Stress, sommeil, tabac, confiance, alimentation, phobies.",
+    "Des séances audio d’auto-hypnose ericksonienne, choisies à partir d’un court bilan. Stress, sommeil, tabac, confiance, bien-être dans son corps, phobies.",
 };
 
 export const viewport: Viewport = {

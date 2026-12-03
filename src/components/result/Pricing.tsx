@@ -49,7 +49,7 @@ export function Pricing({
 }) {
   const { buy, pending, message } = useCheckout(answers);
   const single = OFFERS["seance-unique"];
-  const singleTitle = singleSession(answers.primaryGoal).title;
+  const singleTitle = singleSession(answers).title;
   const perSession = Math.round(offer.priceCents / sessionCount);
 
   const included = [

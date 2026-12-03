@@ -8,15 +8,13 @@ import { BackHomeLink } from "@/components/ui/BackHomeLink";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/wizard/ProgressBar";
 import { PreventionNotice } from "@/components/wizard/PreventionNotice";
-import { STEPS, type UpdateAnswer } from "@/components/wizard/steps";
+import { STEPS, type UpdateAnswer, type UpdateTabac } from "@/components/wizard/steps";
 import { finalizeAnswers, recommend } from "@/lib/recommendationEngine";
 import type { DraftAnswers, Recommendation, ThemeId } from "@/lib/types";
 
 type Recommended = Extract<Recommendation, { status: "recommended" }>;
 
 type View = { kind: "steps"; index: number } | { kind: "prevention" } | { kind: "result"; recommendation: Recommended };
-
-const STEP_LABELS = STEPS.map((s) => s.label);
 
 export function AnamnesisWizard({ initialGoal }: { initialGoal?: ThemeId }) {
   const [draft, setDraft] = useState<DraftAnswers>(() => (initialGoal ? { primaryGoal: initialGoal } : {}));
@@ -43,6 +41,10 @@ export function AnamnesisWizard({ initialGoal }: { initialGoal?: ThemeId }) {
     if (key === "contraindication" && value === true) setView({ kind: "prevention" });
   };
 
+  const updateTabac: UpdateTabac = (key, value) => {
+    setDraft((prev) => ({ ...prev, tabac: { ...prev.tabac, [key]: value } }));
+  };
+
   function restart() {
     setDraft({});
     setView({ kind: "steps", index: 0 });
@@ -63,9 +65,11 @@ export function AnamnesisWizard({ initialGoal }: { initialGoal?: ThemeId }) {
     return <ResultDashboard recommendation={view.recommendation} onRestart={restart} />;
   }
 
-  const index = view.index;
-  const step = STEPS[index];
-  const isLast = index === STEPS.length - 1;
+  // Le bilan tabac n'apparaît que si le tabac fait partie des objectifs.
+  const steps = STEPS.filter((s) => s.isActive?.(draft) ?? true);
+  const index = Math.min(view.index, steps.length - 1);
+  const step = steps[index];
+  const isLast = index === steps.length - 1;
   const canContinue = step.isComplete(draft);
 
   function next() {
@@ -88,7 +92,7 @@ export function AnamnesisWizard({ initialGoal }: { initialGoal?: ThemeId }) {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <ProgressBar steps={STEP_LABELS} current={view.index} />
+      <ProgressBar steps={steps.map((s) => s.label)} current={index} />
 
       <form
         className="mt-12"
@@ -108,10 +112,10 @@ export function AnamnesisWizard({ initialGoal }: { initialGoal?: ThemeId }) {
           <p className="mt-3 text-ink-soft">{step.intro}</p>
         </header>
 
-        <StepComponent draft={draft} update={update} />
+        <StepComponent draft={draft} update={update} updateTabac={updateTabac} />
 
         <div className="mt-14 flex items-center justify-between gap-4 border-t border-ink/10 pt-6">
-          {view.index > 0 ? (
+          {index > 0 ? (
             <Button variant="ghost" onClick={previous} className="-ml-5">
               <ArrowLeft aria-hidden className="size-4" strokeWidth={1.75} /> Précédent
             </Button>

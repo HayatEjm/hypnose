@@ -117,12 +117,12 @@ export const PROGRAMS: Record<ThemeId, Program> = {
       preparation: cascade,
       liberation: {
         title: "La montgolfière",
-        summary: "Laisser partir ce qui pèse à l’intérieur, et sentir le corps s’alléger.",
+        summary: "Laisser partir ce qui pèse à l’intérieur, et regarder votre corps avec plus de douceur.",
         minutes: 25,
       },
       ancrage: {
         title: "La jauge",
-        summary: "Réapprendre à sentir la vraie faim, et le moment où l’on est rassasié.",
+        summary: "Réapprendre à écouter votre corps : la vraie faim, et le moment où l’on est rassasié.",
         minutes: 22,
       },
       renforcement: {

@@ -50,6 +50,8 @@ src/
 - **Une seule version audio par séance**, qui mêle images, sons et sensations. Q7 (avec « Je ne sais pas ») sert à conseiller sur quoi poser son attention.
 - **Autres formules** : sous l’offre recommandée, la personne peut acheter un autre protocole (`alternativeOffers` dans le moteur). Le Pack Combiné n’y apparaît que si un second objectif a été choisi.
 - **Séances réelles** : `data/programs.ts` associe à chaque objectif ses 4 séances (Préparation, Libération, Ancrage, Renforcement), les 2 reprises dans l’Essentiel et le Combiné, et celle vendue seule. Les textes des protocoles ne sont pas dans le dépôt.
+- **Bilan tabac** : si le tabac fait partie des objectifs, une étape de 6 questions (`data/tabac.ts`) classe la personne dans un profil (habitude, émotion, ambivalence, rechute). Les 4 audios tabac sont les mêmes pour tous, seul l’ordre change.
+- **Objectif « Bien dans son corps »** (id `poids`) : pas de promesse de kilos, le but est de se sentir bien dans son corps quelle que soit sa corpulence. Les troubles alimentaires font partie du filtre de sécurité.
 - **Pack Combiné** : 5 séances (2 par objectif + intégration en semaine 6), 6 avec la séance d'introduction pour les débutants.
 - **Ambiance** : grain de papier global, disque sable qui respire dans le hero, dessins au trait par objectif (`components/decor`), cercle de respiration interactif et apparitions douces au défilement.
 - **Animations** : l’onde, le disque, le cercle et les apparitions sont coupés si `prefers-reduced-motion` est actif.

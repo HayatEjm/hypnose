@@ -7,17 +7,38 @@ import {
   PAST_APPROACH_CHOICES,
   SENIORITY_CHOICES,
 } from "@/data/questions";
+import {
+  ATTEMPT_CHOICES,
+  HEAVY_SMOKER_NOTE,
+  MOMENT_CHOICES,
+  MOTIVE_CHOICES,
+  PER_DAY_CHOICES,
+  READINESS_CHOICES,
+  WORRY_CHOICES,
+} from "@/data/tabac";
 import { THEME_LIST, THEMES } from "@/data/themes";
-import type { AnamnesisAnswers, DraftAnswers, PastApproach, SecondaryGoal, SensoryChannel } from "@/lib/types";
+import { completeTabac, needsTabacBilan } from "@/lib/recommendationEngine";
+import type {
+  AnamnesisAnswers,
+  DraftAnswers,
+  PastApproach,
+  SecondaryGoal,
+  SensoryChannel,
+  TabacAnswers,
+  TabacMoment,
+} from "@/lib/types";
 
 import { MultiChoice, SingleChoice, type ChoiceOption } from "./ChoiceList";
 import { Question } from "./Question";
 
 export type UpdateAnswer = <K extends keyof AnamnesisAnswers>(key: K, value: AnamnesisAnswers[K]) => void;
 
+export type UpdateTabac = <K extends keyof TabacAnswers>(key: K, value: TabacAnswers[K]) => void;
+
 export interface StepProps {
   draft: DraftAnswers;
   update: UpdateAnswer;
+  updateTabac: UpdateTabac;
 }
 
 export interface StepDefinition {
@@ -27,6 +48,8 @@ export interface StepDefinition {
   title: string;
   intro: string;
   isComplete: (draft: DraftAnswers) => boolean;
+  /** Étape conditionnelle : absente du parcours si la fonction renvoie false. */
+  isActive?: (draft: DraftAnswers) => boolean;
   Component: (props: StepProps) => React.ReactNode;
 }
 
@@ -39,7 +62,7 @@ function SafetyStep({ draft, update }: StepProps) {
   return (
     <Question
       title="Êtes-vous concerné·e par l’une de ces situations ?"
-      hint="Un trouble psychiatrique sévère (schizophrénie, psychose, trouble bipolaire non stabilisé) ou une épilepsie non équilibrée. Si vous hésitez, posez d’abord la question à votre médecin."
+      hint="Un trouble psychiatrique sévère (schizophrénie, psychose, trouble bipolaire non stabilisé), un trouble du comportement alimentaire (anorexie, boulimie, crises d’hyperphagie) ou une épilepsie non équilibrée. Si vous hésitez, posez d’abord la question à votre médecin."
     >
       <SingleChoice
         name="q8"
@@ -99,6 +122,53 @@ function GoalsStep({ draft, update }: StepProps) {
           />
         </Question>
       )}
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Étape conditionnelle — Le bilan tabac                              */
+/* ------------------------------------------------------------------ */
+
+function toggleMoment(current: readonly TabacMoment[], value: TabacMoment): TabacMoment[] {
+  return current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
+}
+
+function TabacStep({ draft, updateTabac }: StepProps) {
+  const t = draft.tabac ?? {};
+  return (
+    <>
+      <Question title="Combien de cigarettes par jour, en moyenne ?">
+        <SingleChoice name="t1" options={PER_DAY_CHOICES} value={t.perDay} onChange={(v) => updateTabac("perDay", v)} />
+        {t.perDay === "gt20" && (
+          <p className="mt-4 border-l-2 border-sage pl-4 text-[0.95rem] leading-relaxed text-ink-soft">{HEAVY_SMOKER_NOTE}</p>
+        )}
+      </Question>
+
+      <Question title="À quels moments fumez-vous le plus ?" hint="Plusieurs réponses possibles.">
+        <MultiChoice
+          name="t2"
+          options={MOMENT_CHOICES}
+          values={t.moments ?? []}
+          onToggle={(v) => updateTabac("moments", toggleMoment(t.moments ?? [], v))}
+        />
+      </Question>
+
+      <Question title="Quand vous imaginez arrêter, qu’est-ce qui vous inquiète le plus ?">
+        <SingleChoice name="t3" options={WORRY_CHOICES} value={t.worry} onChange={(v) => updateTabac("worry", v)} />
+      </Question>
+
+      <Question title="Avez-vous déjà arrêté ?">
+        <SingleChoice name="t4" options={ATTEMPT_CHOICES} value={t.attempts} onChange={(v) => updateTabac("attempts", v)} />
+      </Question>
+
+      <Question title="Pour qui arrêtez-vous, d’abord ?">
+        <SingleChoice name="t5" columns={2} options={MOTIVE_CHOICES} value={t.motive} onChange={(v) => updateTabac("motive", v)} />
+      </Question>
+
+      <Question title="Où en êtes-vous ?">
+        <SingleChoice name="t6" options={READINESS_CHOICES} value={t.readiness} onChange={(v) => updateTabac("readiness", v)} />
+      </Question>
     </>
   );
 }
@@ -200,6 +270,15 @@ export const STEPS: readonly StepDefinition[] = [
     intro: "Prenez ce qui vient en premier. Vous pourrez toujours refaire le bilan.",
     isComplete: (d) => Boolean(d.primaryGoal && d.secondaryGoal),
     Component: GoalsStep,
+  },
+  {
+    id: "tabac",
+    label: "Le tabac",
+    title: "Votre cigarette, à vous.",
+    intro: "Six questions pour choisir l’ordre de vos séances. Tout le monde n’arrête pas de la même façon.",
+    isComplete: (d) => completeTabac(d.tabac) !== null,
+    isActive: needsTabacBilan,
+    Component: TabacStep,
   },
   {
     id: "combien",

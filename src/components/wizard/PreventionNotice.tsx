@@ -16,9 +16,9 @@ export function PreventionNotice({ onBack }: { onBack: () => void }) {
           pas un jugement : c’est une limite de ce que des séances audio peuvent faire.
         </p>
         <p>
-          Votre médecin traitant ou votre psychiatre sont les mieux placés pour vous dire si une forme
-          d’hypnose encadrée, en cabinet, pourrait vous convenir. Beaucoup de praticiens travaillent en lien avec
-          les équipes de soin.
+          Votre médecin traitant, votre psychiatre ou un centre spécialisé dans les troubles alimentaires sont les
+          mieux placés pour vous dire si une forme d’hypnose encadrée, en cabinet, pourrait vous convenir. Beaucoup
+          de praticiens travaillent en lien avec les équipes de soin.
         </p>
       </div>
 
@@ -27,6 +27,10 @@ export function PreventionNotice({ onBack }: { onBack: () => void }) {
         <ul className="mt-2 space-y-1 text-ink-soft">
           <li>
             <strong className="font-semibold text-ink">3114</strong>, numéro national de prévention du suicide, gratuit, 24 h/24.
+          </li>
+          <li>
+            Troubles alimentaires : la <strong className="font-semibold text-ink">Fédération Française Anorexie
+            Boulimie (FFAB)</strong> oriente vers des équipes spécialisées près de chez vous.
           </li>
           <li>
             <strong className="font-semibold text-ink">15</strong> (SAMU) ou <strong className="font-semibold text-ink">112</strong> en cas d’urgence.

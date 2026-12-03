@@ -20,6 +20,24 @@ export type Experience = "beginner" | "intermediate" | "advanced";
 /** VAKOG simplifié : on ne garde que les trois canaux les plus parlants à l'écoute. */
 export type SensoryChannel = "visual" | "auditory" | "kinesthetic";
 
+/* Bilan tabac : posé seulement quand l'arrêt du tabac fait partie des objectifs. */
+export type TabacProfile = "habitude" | "emotion" | "ambivalence" | "rechute";
+export type CigarettesPerDay = "lt10" | "10to20" | "gt20";
+export type TabacMoment = "rituels" | "emotions" | "social" | "continu";
+export type TabacWorry = "stress" | "gestes" | "envie" | "rechute";
+export type TabacAttempts = "jamais" | "une" | "plusieurs";
+export type TabacMotive = "moi" | "sante" | "proches" | "demande";
+export type TabacReadiness = "maintenant" | "bientot" | "hesite";
+
+export interface TabacAnswers {
+  perDay: CigarettesPerDay;
+  moments: TabacMoment[];
+  worry: TabacWorry;
+  attempts: TabacAttempts;
+  motive: TabacMotive;
+  readiness: TabacReadiness;
+}
+
 /** Réponses complètes au bilan. Les identifiants Q1…Q8 sont ceux du cahier des charges. */
 export interface AnamnesisAnswers {
   /** Q8 — posée en premier dans le parcours, voir README. */
@@ -38,12 +56,14 @@ export interface AnamnesisAnswers {
   experience: Experience;
   /** Q7 — optionnel : null = "je ne sais pas". */
   sensoryChannel: SensoryChannel | null;
+  /** Bilan tabac : présent si et seulement si « tabac » est l'un des deux objectifs. */
+  tabac: TabacAnswers | null;
 }
 
 /** Réponses en cours de saisie : tout peut encore être vide. */
 export type DraftAnswers = {
-  [K in keyof AnamnesisAnswers]?: AnamnesisAnswers[K];
-};
+  [K in Exclude<keyof AnamnesisAnswers, "tabac">]?: AnamnesisAnswers[K];
+} & { tabac?: Partial<TabacAnswers> };
 
 export type OfferId = "essentiel" | "approfondi" | "combine" | "seance-unique";
 
@@ -79,5 +99,7 @@ export type Recommendation =
       intensity: number;
       sessions: Session[];
       inductionNote: string;
+      /** Profil tabac, si le bilan tabac a été posé. */
+      tabacProfile: TabacProfile | null;
       answers: AnamnesisAnswers;
     };

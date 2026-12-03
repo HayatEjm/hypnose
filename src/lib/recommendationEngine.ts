@@ -7,12 +7,24 @@
 import { OFFERS } from "@/data/offers";
 import { IMPACT_CHOICES, SENIORITY_CHOICES } from "@/data/questions";
 import { PHASES, PHASE_LABEL, PROGRAMS, type Phase } from "@/data/programs";
+import {
+  ATTEMPT_CHOICES,
+  MOMENT_CHOICES,
+  MOTIVE_CHOICES,
+  PROFILE_PRIORITY,
+  READINESS_CHOICES,
+  TABAC_PROFILES,
+  WORRY_CHOICES,
+} from "@/data/tabac";
 import type {
   AnamnesisAnswers,
+  DraftAnswers,
   Offer,
   Recommendation,
   Session,
   SensoryChannel,
+  TabacAnswers,
+  TabacProfile,
   ThemeId,
 } from "@/lib/types";
 
@@ -48,6 +60,7 @@ export function recommend(answers: AnamnesisAnswers): Recommendation {
     intensity: intensityScore(answers),
     sessions: buildRoadmap(offer, answers),
     inductionNote: inductionNote(answers.sensoryChannel),
+    tabacProfile: answers.tabac ? tabacProfile(answers.tabac) : null,
     answers,
   };
 }
@@ -75,9 +88,21 @@ export function alternativeOffers(answers: AnamnesisAnswers, recommended: Offer)
 
 type SessionDraft = Omit<Session, "order">;
 
-function core(theme: ThemeId, phase: Phase, week: number): SessionDraft {
+function core(theme: ThemeId, phase: Phase, week: number, showPhase = true): SessionDraft {
   const { title, summary, minutes } = PROGRAMS[theme].deep[phase];
-  return { kind: "core", theme, phase: PHASE_LABEL[phase], title, summary, minutes, week };
+  return { kind: "core", theme, phase: showPhase ? PHASE_LABEL[phase] : null, title, summary, minutes, week };
+}
+
+/** Les séances d'un objectif dans l'ordre d'écoute ; pour le tabac, l'ordre dépend du profil. */
+function phasesFor(theme: ThemeId, length: "essential" | "deep", answers: AnamnesisAnswers): Phase[] {
+  if (theme === "tabac" && answers.tabac) return TABAC_PROFILES[tabacProfile(answers.tabac)][length];
+  return length === "deep" ? PHASES : PROGRAMS[theme].essential;
+}
+
+/** Sessions d'un objectif. L'étape n'est affichée que si l'ordre est l'ordre classique. */
+function sessionsFor(theme: ThemeId, length: "essential" | "deep", answers: AnamnesisAnswers, firstWeek: number) {
+  const reordered = theme === "tabac" && answers.tabac !== null;
+  return phasesFor(theme, length, answers).map((phase, i) => core(theme, phase, firstWeek + i, !reordered));
 }
 
 const INTRO_SESSION: SessionDraft = {
@@ -91,23 +116,10 @@ const INTRO_SESSION: SessionDraft = {
   week: 1,
 };
 
-function essentialRoadmap(theme: ThemeId): SessionDraft[] {
-  const [first, second] = PROGRAMS[theme].essential;
-  return [core(theme, first, 1), core(theme, second, 2)];
-}
-
-function deepRoadmap(theme: ThemeId): SessionDraft[] {
-  return PHASES.map((phase, i) => core(theme, phase, i + 1));
-}
-
-function combinedRoadmap(primary: ThemeId, secondary: ThemeId): SessionDraft[] {
-  const [p1, p2] = PROGRAMS[primary].essential;
-  const [s1, s2] = PROGRAMS[secondary].essential;
+function combinedRoadmap(primary: ThemeId, secondary: ThemeId, answers: AnamnesisAnswers): SessionDraft[] {
   return [
-    core(primary, p1, 1),
-    core(primary, p2, 2),
-    core(secondary, s1, 3),
-    core(secondary, s2, 4),
+    ...sessionsFor(primary, "essential", answers, 1),
+    ...sessionsFor(secondary, "essential", answers, 3),
     {
       kind: "integration",
       theme: null,
@@ -121,9 +133,42 @@ function combinedRoadmap(primary: ThemeId, secondary: ThemeId): SessionDraft[] {
   ];
 }
 
-/** La séance vendue seule pour un objectif. */
-export function singleSession(theme: ThemeId): Session {
-  return { ...core(theme, PROGRAMS[theme].single, 1), order: 1 };
+/** La séance vendue seule pour un objectif : la première du parcours tabac, la séance clé ailleurs. */
+export function singleSession(answers: AnamnesisAnswers): Session {
+  const theme = answers.primaryGoal;
+  const phase = theme === "tabac" ? phasesFor(theme, "deep", answers)[0] : PROGRAMS[theme].single;
+  return { ...core(theme, phase, 1), order: 1 };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Profil tabac                                                               */
+/* -------------------------------------------------------------------------- */
+
+export function tabacScores(tabac: TabacAnswers): Record<TabacProfile, number> {
+  const scores: Record<TabacProfile, number> = { habitude: 0, emotion: 0, ambivalence: 0, rechute: 0 };
+  const picked = [
+    ...MOMENT_CHOICES.filter((c) => tabac.moments.includes(c.value)),
+    WORRY_CHOICES.find((c) => c.value === tabac.worry),
+    ATTEMPT_CHOICES.find((c) => c.value === tabac.attempts),
+    MOTIVE_CHOICES.find((c) => c.value === tabac.motive),
+    READINESS_CHOICES.find((c) => c.value === tabac.readiness),
+  ];
+  for (const choice of picked) {
+    for (const [profile, points] of Object.entries(choice?.points ?? {})) {
+      scores[profile as TabacProfile] += points ?? 0;
+    }
+  }
+  return scores;
+}
+
+/** Le profil le plus marqué ; en cas d'égalité, PROFILE_PRIORITY tranche. */
+export function tabacProfile(tabac: TabacAnswers): TabacProfile {
+  const scores = tabacScores(tabac);
+  return PROFILE_PRIORITY.reduce((best, p) => (scores[p] > scores[best] ? p : best), PROFILE_PRIORITY[0]);
+}
+
+export function needsTabacBilan(draft: { primaryGoal?: ThemeId; secondaryGoal?: ThemeId | "none" }): boolean {
+  return draft.primaryGoal === "tabac" || draft.secondaryGoal === "tabac";
 }
 
 export function buildRoadmap(offer: Offer, answers: AnamnesisAnswers): Session[] {
@@ -131,13 +176,13 @@ export function buildRoadmap(offer: Offer, answers: AnamnesisAnswers): Session[]
   switch (offer.id) {
     case "combine":
       // pickOffer garantit secondaryGoal !== "none" pour cette offre.
-      drafts = combinedRoadmap(answers.primaryGoal, answers.secondaryGoal as ThemeId);
+      drafts = combinedRoadmap(answers.primaryGoal, answers.secondaryGoal as ThemeId, answers);
       break;
     case "essentiel":
-      drafts = essentialRoadmap(answers.primaryGoal);
+      drafts = sessionsFor(answers.primaryGoal, "essential", answers, 1);
       break;
     default:
-      drafts = deepRoadmap(answers.primaryGoal);
+      drafts = sessionsFor(answers.primaryGoal, "deep", answers, 1);
   }
 
   if (answers.experience === "beginner") drafts = [INTRO_SESSION, ...drafts];
@@ -173,12 +218,17 @@ export function inductionNote(channel: SensoryChannel | null): string {
 /* -------------------------------------------------------------------------- */
 
 /** Vérifie qu'un brouillon est complet ; renvoie les réponses typées ou null. */
-export function finalizeAnswers(draft: Partial<AnamnesisAnswers>): AnamnesisAnswers | null {
+export function finalizeAnswers(draft: DraftAnswers): AnamnesisAnswers | null {
   const { contraindication, primaryGoal, secondaryGoal, seniority, impact, pastApproaches, experience } = draft;
   if (contraindication === undefined || !primaryGoal || !secondaryGoal || !seniority || !impact || !experience) {
     return null;
   }
   if (secondaryGoal === primaryGoal) return null;
+  let tabac: TabacAnswers | null = null;
+  if (needsTabacBilan(draft)) {
+    tabac = completeTabac(draft.tabac);
+    if (!tabac) return null;
+  }
   return {
     contraindication,
     primaryGoal,
@@ -188,5 +238,11 @@ export function finalizeAnswers(draft: Partial<AnamnesisAnswers>): AnamnesisAnsw
     pastApproaches: pastApproaches ?? [],
     experience,
     sensoryChannel: draft.sensoryChannel ?? null,
+    tabac,
   };
+}
+
+export function completeTabac(t: Partial<TabacAnswers> | undefined): TabacAnswers | null {
+  if (!t?.perDay || !t.moments?.length || !t.worry || !t.attempts || !t.motive || !t.readiness) return null;
+  return { perDay: t.perDay, moments: t.moments, worry: t.worry, attempts: t.attempts, motive: t.motive, readiness: t.readiness };
 }

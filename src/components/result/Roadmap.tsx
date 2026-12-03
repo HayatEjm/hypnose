@@ -1,6 +1,7 @@
 import { Headphones, Infinity as InfinityIcon } from "lucide-react";
 
-import type { Session } from "@/lib/types";
+import { TABAC_PROFILES } from "@/data/tabac";
+import type { Session, TabacProfile } from "@/lib/types";
 
 const KIND_LABEL: Record<Session["kind"], string> = {
   intro: "Pour commencer",
@@ -8,7 +9,16 @@ const KIND_LABEL: Record<Session["kind"], string> = {
   integration: "Pour finir",
 };
 
-export function Roadmap({ sessions, inductionNote }: { sessions: Session[]; inductionNote: string }) {
+export function Roadmap({
+  sessions,
+  inductionNote,
+  tabacProfile,
+}: {
+  sessions: Session[];
+  inductionNote: string;
+  tabacProfile: TabacProfile | null;
+}) {
+  const profile = tabacProfile ? TABAC_PROFILES[tabacProfile] : null;
   return (
     <section aria-labelledby="roadmap-title">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -27,6 +37,14 @@ export function Roadmap({ sessions, inductionNote }: { sessions: Session[]; indu
           </li>
         </ul>
       </div>
+
+      {profile && (
+        <div className="mt-8 max-w-2xl border-l-2 border-sage pl-5">
+          <p className="text-xs uppercase tracking-[0.14em] text-ink-soft">Votre profil tabac</p>
+          <p className="mt-1.5 font-serif text-2xl">{profile.label}</p>
+          <p className="mt-2 leading-relaxed text-ink-soft">{profile.message}</p>
+        </div>
+      )}
 
       <ol className="mt-10">
         {sessions.map((session, i) => {

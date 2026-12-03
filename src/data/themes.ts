@@ -43,10 +43,10 @@ export const THEMES: Record<ThemeId, Theme> = {
   },
   poids: {
     id: "poids",
-    label: "Rapport à l’alimentation",
-    inSentence: "le rapport à l’alimentation",
-    blurb: "Manger par réflexe, par ennui ou pour se consoler, et vouloir que ça change.",
-    intention: "écouter la faim réelle et apaiser les envies de compensation",
+    label: "Bien dans son corps",
+    inSentence: "le fait d’être bien dans votre corps",
+    blurb: "Manger pour se consoler, se regarder sans indulgence. Ici, pas de chiffre sur la balance : être bien dans son corps, quelle que soit sa corpulence.",
+    intention: "vous sentir bien dans votre corps tel qu’il est, et retrouver une relation apaisée à la nourriture",
   },
   phobie: {
     id: "phobie",

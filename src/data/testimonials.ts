@@ -110,7 +110,7 @@ export const TESTIMONIALS: Testimonial[] = [
     theme: "poids",
     author: "Hélène",
     context: "maman de trois enfants",
-    quote: "C’est le seul quart d’heure de la journée où personne ne me demande rien. Et ça se voit dans mon assiette.",
+    quote: "Je me regarde dans le miroir avec un peu plus de gentillesse. Le reste a suivi, sans régime.",
   },
   // Phobie
   {
