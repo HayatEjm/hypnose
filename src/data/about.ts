@@ -11,7 +11,12 @@ export const ABOUT_IS_DRAFT = true;
  * Pour une photo : la déposer dans public/images/ et renseigner src, alt et,
  * si la licence le demande, le crédit.
  */
-export const PORTRAIT: { src: string; alt: string; credit?: string } | null = null;
+export const PORTRAIT: { src: string; alt: string; credit?: string } | null = {
+  // « Back view of woman standing near sea », Zack Minor, licence Unsplash (gratuite, usage commercial autorisé).
+  src: "https://images.unsplash.com/photo-1429280064633-adb9d2bea577?fm=jpg&q=80&w=2000",
+  alt: "Une femme de dos, debout sur le sable, regarde la mer.",
+  credit: "Photo : Zack Minor, Unsplash",
+};
 
 /** Formations, telles qu'à afficher. Les mentions entre crochets sont à confirmer. */
 export const CREDENTIALS = [
