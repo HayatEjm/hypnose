@@ -26,6 +26,11 @@ export function SiteFooter() {
           <p className="eyebrow">Le site</p>
           <ul className="mt-3 space-y-2">
             <li>
+              <Link href="/qui-suis-je" className="link-quiet">
+                Qui suis-je
+              </Link>
+            </li>
+            <li>
               <Link href="/mentions-legales" className="link-quiet">
                 Mentions légales
               </Link>

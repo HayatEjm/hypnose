@@ -33,8 +33,8 @@ export function SiteHeader() {
           <span className="font-serif text-2xl font-medium tracking-tight text-ink">
             Hyp<span className="italic text-sage">Hyp</span>
           </span>
-          <span aria-hidden className="hidden h-4 w-px translate-y-0.5 bg-ink/25 sm:block" />
-          <span className="hidden text-[0.8rem] tracking-wide text-ink-soft sm:inline">Auto-hypnose</span>
+          <span aria-hidden className="hidden h-4 w-px translate-y-0.5 bg-ink/25 sm:block lg:hidden xl:block" />
+          <span className="hidden whitespace-nowrap text-[0.8rem] tracking-wide text-ink-soft sm:inline lg:hidden xl:inline">Auto-hypnose</span>
         </Link>
 
         {onHome ? (
@@ -47,6 +47,11 @@ export function SiteHeader() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link href="/qui-suis-je" className="transition-colors hover:text-ink">
+                  Qui suis-je
+                </Link>
+              </li>
             </ul>
             <Link
               href="/bilan"
@@ -56,7 +61,14 @@ export function SiteHeader() {
             </Link>
           </nav>
         ) : (
-          <BackHomeLink />
+          <nav aria-label="Navigation" className="flex items-center gap-6 text-sm">
+            {pathname !== "/qui-suis-je" && (
+              <Link href="/qui-suis-je" className="hidden text-ink-soft transition-colors hover:text-ink sm:inline">
+                Qui suis-je
+              </Link>
+            )}
+            <BackHomeLink />
+          </nav>
         )}
       </div>
     </header>
