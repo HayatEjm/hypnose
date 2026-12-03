@@ -21,9 +21,9 @@ const PRINCIPLES = [
 export function Approach() {
   return (
     <section id="approche" className="bg-forest text-paper">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
-        <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20">
-          <div className="md:sticky md:top-28 md:self-start">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
+        <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 lg:gap-20">
+          <div className="flex flex-col">
             <SectionHeading index="01" eyebrow="L’approche" tone="dark">
               Une hypnose qui <em className="text-sage-pale">accompagne</em> au lieu de diriger.
             </SectionHeading>
@@ -32,8 +32,9 @@ export function Approach() {
                 Oubliez le pendule et le « dormez ». L’hypnose ericksonienne ressemble plutôt à ces moments où
                 l’on se perd dans un livre : un état naturel, que vous connaissez déjà.
               </p>
-              <Pebbles className="mt-12 hidden w-52 text-sage-pale/80 md:block" />
             </Reveal>
+            {/* Les galets se posent en bas de la colonne, alignés sur la fin de la liste. */}
+            <Pebbles className="mt-12 hidden w-36 self-start text-sage-pale/70 md:mt-auto md:block lg:w-40" />
           </div>
 
           <dl className="divide-y divide-paper/15 border-y border-paper/15">

@@ -27,7 +27,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-md supports-[backdrop-filter]:bg-paper/75">
+    <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur-md">
       <div className="mx-auto flex h-[var(--header-h)] max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" onClick={handleLogoClick} className="group flex items-baseline gap-3" aria-label="HypHyp, retour à l’accueil">
           <span className="font-serif text-2xl font-medium tracking-tight text-ink">
