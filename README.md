@@ -32,7 +32,8 @@ src/
 │  ├─ home/                   Hero + onde respiratoire, sections de l'accueil
 │  ├─ layout/                 En-tête collant, pied de page
 │  └─ ui/                     Boutons, lien de retour
-├─ data/                      Contenu éditable : thèmes, questions, offres (prix), avis
+├─ data/                      Contenu éditable : thèmes, questions, offres (prix), avis,
+│                             programs.ts = les vraies séances de chaque objectif
 └─ lib/
    ├─ types.ts                Types du domaine, partagés front/back
    ├─ recommendationEngine.ts Règles de recommandation, fonctions pures
@@ -48,6 +49,7 @@ src/
 - **Q2 exclut l'objectif choisi en Q1**, et « Rien pour l'instant » (Q5) est exclusif des autres réponses.
 - **Une seule version audio par séance**, qui mêle images, sons et sensations. Q7 (avec « Je ne sais pas ») sert à conseiller sur quoi poser son attention.
 - **Autres formules** : sous l’offre recommandée, la personne peut acheter un autre protocole (`alternativeOffers` dans le moteur). Le Pack Combiné n’y apparaît que si un second objectif a été choisi.
+- **Séances réelles** : `data/programs.ts` associe à chaque objectif ses 4 séances (Préparation, Libération, Ancrage, Renforcement), les 2 reprises dans l’Essentiel et le Combiné, et celle vendue seule. Les textes des protocoles ne sont pas dans le dépôt.
 - **Pack Combiné** : 5 séances (2 par objectif + intégration en semaine 6), 6 avec la séance d'introduction pour les débutants.
 - **Ambiance** : grain de papier global, disque sable qui respire dans le hero, dessins au trait par objectif (`components/decor`), cercle de respiration interactif et apparitions douces au défilement.
 - **Animations** : l’onde, le disque, le cercle et les apparitions sont coupés si `prefers-reduced-motion` est actif.

@@ -6,7 +6,7 @@
  */
 import { OFFERS } from "@/data/offers";
 import { IMPACT_CHOICES, SENIORITY_CHOICES } from "@/data/questions";
-import { THEMES } from "@/data/themes";
+import { PHASES, PHASE_LABEL, PROGRAMS, type Phase } from "@/data/programs";
 import type {
   AnamnesisAnswers,
   Offer,
@@ -75,13 +75,15 @@ export function alternativeOffers(answers: AnamnesisAnswers, recommended: Offer)
 
 type SessionDraft = Omit<Session, "order">;
 
-function core(theme: ThemeId, phase: string, summary: string, minutes: number, week: number): SessionDraft {
-  return { kind: "core", theme, title: `${phase} · ${THEMES[theme].label}`, summary, minutes, week };
+function core(theme: ThemeId, phase: Phase, week: number): SessionDraft {
+  const { title, summary, minutes } = PROGRAMS[theme].deep[phase];
+  return { kind: "core", theme, phase: PHASE_LABEL[phase], title, summary, minutes, week };
 }
 
 const INTRO_SESSION: SessionDraft = {
   kind: "intro",
   theme: null,
+  phase: null,
   title: "Découvrir l’auto-hypnose",
   summary:
     "Vingt minutes pour comprendre ce que vous allez vivre : comment on entre en transe légère, comment on en revient, et pourquoi il n’y a rien à réussir.",
@@ -90,31 +92,26 @@ const INTRO_SESSION: SessionDraft = {
 };
 
 function essentialRoadmap(theme: ThemeId): SessionDraft[] {
-  const { intention } = THEMES[theme];
-  return [
-    core(theme, "Premier apaisement", `Une première séance pour ${intention}.`, 25, 1),
-    core(theme, "Ancrage", "On installe un signal simple que vous pourrez retrouver seul·e, au quotidien.", 25, 2),
-  ];
+  const [first, second] = PROGRAMS[theme].essential;
+  return [core(theme, first, 1), core(theme, second, 2)];
 }
 
 function deepRoadmap(theme: ThemeId): SessionDraft[] {
-  return [
-    core(theme, "Préparation", "Faire connaissance avec votre état de calme et le rendre familier.", 22, 1),
-    core(theme, "Libération", "Desserrer ce qui retient, à votre rythme, sans forcer.", 28, 2),
-    core(theme, "Ancrage", "Associer ce nouvel état à des situations concrètes de votre vie.", 25, 3),
-    core(theme, "Renforcement", "Consolider, pour que ça tienne quand la séance est finie.", 25, 4),
-  ];
+  return PHASES.map((phase, i) => core(theme, phase, i + 1));
 }
 
 function combinedRoadmap(primary: ThemeId, secondary: ThemeId): SessionDraft[] {
+  const [p1, p2] = PROGRAMS[primary].essential;
+  const [s1, s2] = PROGRAMS[secondary].essential;
   return [
-    core(primary, "Préparation et libération", `Une première étape pour ${THEMES[primary].intention}.`, 28, 1),
-    core(primary, "Ancrage", "Installer un repère que vous pourrez retrouver seul·e.", 25, 2),
-    core(secondary, "Préparation et libération", `On passe au second objectif : ${THEMES[secondary].intention}.`, 28, 3),
-    core(secondary, "Ancrage", "Le même travail d’ancrage, appliqué à ce second objectif.", 25, 4),
+    core(primary, p1, 1),
+    core(primary, p2, 2),
+    core(secondary, s1, 3),
+    core(secondary, s2, 4),
     {
       kind: "integration",
       theme: null,
+      phase: null,
       title: "Intégration",
       summary:
         "Les deux objectifs se rejoignent. Cette séance arrive après une semaine de réécoute libre, pour laisser le temps au travail de se faire.",
@@ -122,6 +119,11 @@ function combinedRoadmap(primary: ThemeId, secondary: ThemeId): SessionDraft[] {
       week: 6,
     },
   ];
+}
+
+/** La séance vendue seule pour un objectif. */
+export function singleSession(theme: ThemeId): Session {
+  return { ...core(theme, PROGRAMS[theme].single, 1), order: 1 };
 }
 
 export function buildRoadmap(offer: Offer, answers: AnamnesisAnswers): Session[] {

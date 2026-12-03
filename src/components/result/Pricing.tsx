@@ -9,7 +9,7 @@ import { OFFERS, formatPrice } from "@/data/offers";
 
 import { AlternativeOffers } from "./AlternativeOffers";
 import { startCheckout, type CheckoutRequest } from "@/lib/checkout";
-import { alternativeOffers } from "@/lib/recommendationEngine";
+import { alternativeOffers, singleSession } from "@/lib/recommendationEngine";
 import type { AnamnesisAnswers, Offer, OfferId } from "@/lib/types";
 
 function useCheckout(answers: AnamnesisAnswers) {
@@ -49,6 +49,7 @@ export function Pricing({
 }) {
   const { buy, pending, message } = useCheckout(answers);
   const single = OFFERS["seance-unique"];
+  const singleTitle = singleSession(answers.primaryGoal).title;
   const perSession = Math.round(offer.priceCents / sessionCount);
 
   const included = [
@@ -96,12 +97,12 @@ export function Pricing({
           <article className="border border-ink/15 p-7">
             <h3 className="font-serif text-2xl">Pas encore sûr·e&nbsp;?</h3>
             <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
-              Prenez seulement la première séance de votre objectif. Vous verrez comment ça se passe pour vous avant
-              de décider de la suite.
+              Prenez seulement «&nbsp;{singleTitle}&nbsp;», la séance clé de votre objectif. Vous verrez comment ça se
+              passe pour vous avant de décider de la suite.
             </p>
             <Button variant="outline" onClick={() => buy("seance-unique")} disabled={pending !== null} className="mt-5">
               {pending === "seance-unique" && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
-              Séance 1 seule · {formatPrice(single.priceCents)}
+              Cette séance seule · {formatPrice(single.priceCents)}
             </Button>
           </article>
 

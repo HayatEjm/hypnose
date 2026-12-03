@@ -40,7 +40,7 @@ export function Roadmap({ sessions, inductionNote }: { sessions: Session[]; indu
               <div className={`pb-10 ${isLast ? "" : "border-b border-ink/10"} ${i > 0 ? "pt-2" : ""}`}>
                 <p className="text-xs uppercase tracking-[0.14em] text-ink-soft">
                   Semaine {session.week}
-                  {KIND_LABEL[session.kind] && <> · {KIND_LABEL[session.kind]}</>}
+                  {(session.phase ?? KIND_LABEL[session.kind]) && <> · {session.phase ?? KIND_LABEL[session.kind]}</>}
                 </p>
                 <h3 className="mt-1.5 font-serif text-2xl">{session.title}</h3>
                 <p className="mt-2 max-w-xl leading-relaxed text-ink-soft">{session.summary}</p>

@@ -62,6 +62,8 @@ export interface Session {
   /** Position dans l'ordre d'écoute, à partir de 1. */
   order: number;
   kind: SessionKind;
+  /** Étape du parcours (« Préparation », « Libération »…), affichée au-dessus du titre. */
+  phase: string | null;
   title: string;
   theme: ThemeId | null;
   minutes: number;
