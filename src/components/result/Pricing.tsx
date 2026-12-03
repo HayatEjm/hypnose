@@ -1,14 +1,17 @@
 "use client";
 
 import { Check, LoaderCircle } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { WellbeingNotice } from "@/components/ui/WellbeingNotice";
 import { BackHomeLink } from "@/components/ui/BackHomeLink";
+import { REORIENTATION_DAYS, TERMS_VERSION } from "@/data/legal";
 import { OFFERS, formatPrice } from "@/data/offers";
 
 import { AlternativeOffers } from "./AlternativeOffers";
+import { NO_CONSENT, PurchaseConsents, allConsentsGiven, type ConsentState } from "./PurchaseConsents";
 import { startCheckout, type CheckoutRequest } from "@/lib/checkout";
 import { alternativeOffers, singleSession } from "@/lib/recommendationEngine";
 import type { AnamnesisAnswers, Offer, OfferId } from "@/lib/types";
@@ -16,14 +19,31 @@ import type { AnamnesisAnswers, Offer, OfferId } from "@/lib/types";
 function useCheckout(answers: AnamnesisAnswers) {
   const [pending, setPending] = useState<OfferId | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [consents, setConsentsState] = useState<ConsentState>(NO_CONSENT);
+  const [consentError, setConsentError] = useState<string | null>(null);
+
+  function setConsents(next: ConsentState) {
+    setConsentsState(next);
+    if (allConsentsGiven(next)) setConsentError(null);
+  }
 
   async function buy(offerId: OfferId) {
+    // Pas de paiement sans les trois cases : on ramène la personne vers elles.
+    if (!allConsentsGiven(consents)) {
+      setConsentError("Pour continuer, cochez les trois cases ci-dessus.");
+      document.getElementById("avant-paiement")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      const firstUnchecked = !consents.terms ? "consent-terms" : !consents.waiver ? "consent-waiver" : "consent-goal";
+      document.getElementById(firstUnchecked)?.focus({ preventScroll: true });
+      return;
+    }
+
     setPending(offerId);
     setMessage(null);
     const request: CheckoutRequest = {
       offerId,
       primaryGoal: answers.primaryGoal,
       secondaryGoal: offerId === "combine" && answers.secondaryGoal !== "none" ? answers.secondaryGoal : undefined,
+      consents: { termsVersion: TERMS_VERSION, immediateAccessWaiver: true, goalDataConsent: true },
     };
     const result = await startCheckout(request);
     if (result.ok) {
@@ -34,7 +54,7 @@ function useCheckout(answers: AnamnesisAnswers) {
     setPending(null);
   }
 
-  return { buy, pending, message };
+  return { buy, pending, message, consents, setConsents, consentError };
 }
 
 export function Pricing({
@@ -48,14 +68,14 @@ export function Pricing({
   answers: AnamnesisAnswers;
   onRestart: () => void;
 }) {
-  const { buy, pending, message } = useCheckout(answers);
+  const { buy, pending, message, consents, setConsents, consentError } = useCheckout(answers);
   const single = OFFERS["seance-unique"];
   const singleTitle = singleSession(answers).title;
   const perSession = Math.round(offer.priceCents / sessionCount);
 
   const included = [
     `${sessionCount} séances audio de 20 à 30 minutes`,
-    "Téléchargement MP3 et écoute en ligne, sans limite",
+    "Fichiers MP3 à télécharger et garder, écoute en ligne autant de fois que vous voulez",
     `Un rythme conseillé sur ${offer.weeks} semaines, que vous adaptez`,
   ];
 
@@ -65,6 +85,8 @@ export function Pricing({
       <h2 id="pricing-title" className="mt-3 font-serif text-3xl font-light sm:text-4xl">
         Commencer quand vous voulez
       </h2>
+
+      <PurchaseConsents value={consents} onChange={setConsents} error={consentError} />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         {/* Offre recommandée */}
@@ -110,8 +132,12 @@ export function Pricing({
           <article className="bg-sand p-7">
             <h3 className="font-serif text-2xl italic">Satisfait ou réorienté</h3>
             <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
-              Si, après la première séance, le parcours ne vous correspond pas, écrivez-nous. On vous propose un autre
-              protocole à la place, sans frais.
+              Si, après la première séance, le parcours ne vous correspond pas, écrivez-nous dans les{" "}
+              {REORIENTATION_DAYS} jours : vous pouvez l’échanger une fois, sans frais, contre un autre protocole de
+              prix égal ou inférieur. Ce n’est pas un remboursement.{" "}
+              <Link href="/cgv#reorientation" className="link-quiet">
+                Conditions
+              </Link>
             </p>
           </article>
         </div>
