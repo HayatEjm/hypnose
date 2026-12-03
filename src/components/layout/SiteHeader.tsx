@@ -39,7 +39,7 @@ export function SiteHeader() {
 
         {onHome ? (
           <nav aria-label="Sections de la page" className="flex items-center gap-7">
-            <ul className="hidden items-center gap-6 text-[0.9rem] text-ink-soft lg:flex">
+            <ul className="hidden items-center gap-6 whitespace-nowrap text-[0.9rem] text-ink-soft lg:flex">
               {ANCHORS.map((a) => (
                 <li key={a.href}>
                   <a href={a.href} className="transition-colors hover:text-ink">
@@ -50,7 +50,7 @@ export function SiteHeader() {
             </ul>
             <Link
               href="/bilan"
-              className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-sage"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-sage"
             >
               Faire mon bilan <ArrowRight aria-hidden className="size-4" strokeWidth={1.75} />
             </Link>
