@@ -141,3 +141,83 @@ body {
 @media (min-width: 140rem) and (min-height: 75rem) {
   html { font-size: 112.5%; }
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Pages légales : texte long, lisible, sans fioritures.                     */
+/* -------------------------------------------------------------------------- */
+.legal-prose {
+  color: var(--color-ink-soft);
+  line-height: 1.7;
+}
+.legal-prose > section + section {
+  margin-top: 2.75rem;
+}
+.legal-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin-bottom: 0.85rem;
+}
+.legal-prose h3 {
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.legal-prose p + p,
+.legal-prose p + ul,
+.legal-prose ul + p,
+.legal-prose p + ol,
+.legal-prose ol + p,
+.legal-prose .table-scroll + p,
+.legal-prose p + table {
+  margin-top: 0.75rem;
+}
+.legal-prose ul,
+.legal-prose ol {
+  padding-left: 1.25rem;
+}
+.legal-prose ul {
+  list-style: disc;
+}
+.legal-prose ol {
+  list-style: decimal;
+}
+.legal-prose li + li {
+  margin-top: 0.35rem;
+}
+.legal-prose strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.legal-prose a {
+  color: var(--color-sage);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.legal-prose .table-scroll {
+  overflow-x: auto;
+}
+.legal-prose table {
+  width: 100%;
+  min-width: 34rem;
+  font-size: 0.92rem;
+  border-collapse: collapse;
+}
+.legal-prose th,
+.legal-prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+}
+.legal-prose th {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.legal-prose .box {
+  border: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
