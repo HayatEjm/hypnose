@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/decor/Reveal";
+
 import { SectionHeading } from "./SectionHeading";
 
 const STEPS = [
@@ -35,12 +37,14 @@ export function HowItWorks() {
                 aria-hidden
                 className="absolute left-0 top-1.5 size-3 rounded-full border-2 border-sage bg-sand md:top-0"
               />
+              <Reveal delay={i * 150}>
               <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-soft">{step.when}</p>
               <h3 className="mt-3 font-serif text-3xl">
                 <span className="mr-2 italic text-sage">{i + 1}.</span>
                 {step.title}
               </h3>
               <p className="mt-4 max-w-sm leading-relaxed text-ink-soft">{step.text}</p>
+              </Reveal>
             </li>
           ))}
         </ol>

@@ -1,3 +1,4 @@
+import { BreatheWithUs } from "@/components/decor/BreatheWithUs";
 import { Approach } from "@/components/home/Approach";
 import { Goals } from "@/components/home/Goals";
 import { Hero } from "@/components/home/Hero";
@@ -10,6 +11,7 @@ export default function HomePage() {
       <Hero />
       <Approach />
       <Goals />
+      <BreatheWithUs />
       <HowItWorks />
       <Precautions />
     </>

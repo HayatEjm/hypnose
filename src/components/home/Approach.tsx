@@ -1,3 +1,6 @@
+import { Pebbles } from "@/components/decor/LineArt";
+import { Reveal } from "@/components/decor/Reveal";
+
 import { SectionHeading } from "./SectionHeading";
 
 const PRINCIPLES = [
@@ -17,26 +20,33 @@ const PRINCIPLES = [
 
 export function Approach() {
   return (
-    <section id="approche" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
-      <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20">
-        <div className="md:sticky md:top-28 md:self-start">
-          <SectionHeading index="01" eyebrow="L’approche">
-            Une hypnose qui <em className="text-sage">accompagne</em> au lieu de diriger.
-          </SectionHeading>
-          <p className="mt-6 max-w-sm leading-relaxed text-ink-soft">
-            Oubliez le pendule et le « dormez ». L’hypnose ericksonienne ressemble plutôt à ces moments où
-            l’on se perd dans un livre : un état naturel, que vous connaissez déjà.
-          </p>
-        </div>
+    <section id="approche" className="bg-forest text-paper">
+      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
+        <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20">
+          <div className="md:sticky md:top-28 md:self-start">
+            <SectionHeading index="01" eyebrow="L’approche" tone="dark">
+              Une hypnose qui <em className="text-sage-pale">accompagne</em> au lieu de diriger.
+            </SectionHeading>
+            <Reveal delay={120}>
+              <p className="mt-6 max-w-sm leading-relaxed text-paper/75">
+                Oubliez le pendule et le « dormez ». L’hypnose ericksonienne ressemble plutôt à ces moments où
+                l’on se perd dans un livre : un état naturel, que vous connaissez déjà.
+              </p>
+              <Pebbles className="mt-12 hidden w-52 text-sage-pale/80 md:block" />
+            </Reveal>
+          </div>
 
-        <dl className="divide-y divide-ink/10 border-y border-ink/10">
-          {PRINCIPLES.map((p) => (
-            <div key={p.term} className="grid gap-2 py-8 sm:grid-cols-[9rem_1fr] sm:gap-8">
-              <dt className="font-serif text-2xl italic text-ink">{p.term}</dt>
-              <dd className="leading-relaxed text-ink-soft">{p.text}</dd>
-            </div>
-          ))}
-        </dl>
+          <dl className="divide-y divide-paper/15 border-y border-paper/15">
+            {PRINCIPLES.map((p, i) => (
+              <Reveal key={p.term} delay={i * 120}>
+                <div className="grid gap-2 py-8 sm:grid-cols-[9rem_1fr] sm:gap-8">
+                  <dt className="font-serif text-2xl italic">{p.term}</dt>
+                  <dd className="leading-relaxed text-paper/75">{p.text}</dd>
+                </div>
+              </Reveal>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

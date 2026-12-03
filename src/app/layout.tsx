@@ -33,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <div aria-hidden className="paper-grain pointer-events-none fixed inset-0 z-[70] opacity-[0.18] mix-blend-multiply" />
       </body>
     </html>
   );

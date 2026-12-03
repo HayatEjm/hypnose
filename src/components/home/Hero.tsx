@@ -6,6 +6,11 @@ import { BreathingWave } from "./BreathingWave";
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[calc(100svh-var(--header-h))] items-center justify-center overflow-hidden px-5">
+      {/* Disque sable, comme un soleil bas, qui respire au rythme de l'onde. */}
+      <span
+        aria-hidden
+        className="absolute left-1/2 top-[44%] -z-10 size-[min(82vw,560px)] rounded-full bg-sand [transform:translate(-50%,-50%)] motion-safe:animate-sun"
+      />
       <BreathingWave />
 
       <div className="relative z-10 mx-auto max-w-3xl pb-24 text-center sm:pb-28">
