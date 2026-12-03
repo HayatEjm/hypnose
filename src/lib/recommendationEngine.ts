@@ -52,6 +52,23 @@ export function recommend(answers: AnamnesisAnswers): Recommendation {
   };
 }
 
+export interface AlternativeOffer {
+  offer: Offer;
+  sessionCount: number;
+}
+
+/**
+ * Les autres protocoles que la personne peut acheter à la place de celui
+ * recommandé. Le Pack Combiné n'est proposé que si un second objectif existe.
+ */
+export function alternativeOffers(answers: AnamnesisAnswers, recommended: Offer): AlternativeOffer[] {
+  const candidates: Offer[] = [OFFERS.essentiel, OFFERS.approfondi];
+  if (answers.secondaryGoal !== "none") candidates.push(OFFERS.combine);
+  return candidates
+    .filter((offer) => offer.id !== recommended.id)
+    .map((offer) => ({ offer, sessionCount: buildRoadmap(offer, answers).length }));
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Feuille de route                                                           */
 /* -------------------------------------------------------------------------- */
@@ -130,15 +147,19 @@ export function buildRoadmap(offer: Offer, answers: AnamnesisAnswers): Session[]
 /*  Canal sensoriel (VAKOG)                                                    */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Les séances sont enregistrées en une seule version qui mêle images, sons et
+ * sensations. Q7 sert à dire à la personne sur quoi poser son attention.
+ */
 const INDUCTION_NOTES: Record<SensoryChannel | "mixed", string> = {
   visual:
-    "Les inductions s’appuieront surtout sur des images : un paysage qui se dessine, une lumière qui change doucement de couleur.",
+    "Chaque séance mêle images, sons et sensations. Vous qui pensez d’abord en images, laissez-vous porter surtout par les paysages et les couleurs : le reste suivra.",
   auditory:
-    "Les inductions s’appuieront surtout sur des sons : votre respiration, une pluie lointaine, un silence qui prend de la place.",
+    "Chaque séance mêle images, sons et sensations. Vous qui êtes sensible aux sons, laissez la voix, la pluie et les silences vous guider : le reste suivra.",
   kinesthetic:
-    "Les inductions s’appuieront surtout sur des sensations : une chaleur dans les mains, le poids du corps qui se dépose.",
+    "Chaque séance mêle images, sons et sensations. Vous qui ressentez d’abord dans le corps, suivez la chaleur et le poids qui se dépose : le reste suivra.",
   mixed:
-    "Les inductions mêleront images, sons et sensations. Votre attention gardera naturellement ce qui lui parle.",
+    "Chaque séance mêle images, sons et sensations. Votre attention gardera naturellement ce qui lui parle, sans que vous ayez à choisir.",
 };
 
 export function inductionNote(channel: SensoryChannel | null): string {

@@ -6,7 +6,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { BackHomeLink } from "@/components/ui/BackHomeLink";
 import { OFFERS, formatPrice } from "@/data/offers";
+
+import { AlternativeOffers } from "./AlternativeOffers";
 import { startCheckout, type CheckoutRequest } from "@/lib/checkout";
+import { alternativeOffers } from "@/lib/recommendationEngine";
 import type { AnamnesisAnswers, Offer, OfferId } from "@/lib/types";
 
 function useCheckout(answers: AnamnesisAnswers) {
@@ -111,6 +114,14 @@ export function Pricing({
           </article>
         </div>
       </div>
+
+      <AlternativeOffers
+        alternatives={alternativeOffers(answers, offer)}
+        answers={answers}
+        recommendedWeeks={offer.weeks}
+        pending={pending}
+        onBuy={buy}
+      />
 
       <p role="status" aria-live="polite" className="mt-5 min-h-6 text-sm text-ink-soft">
         {message}

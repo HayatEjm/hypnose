@@ -46,7 +46,8 @@ src/
 - **Le filtre de sécurité (Q8) est posé en premier.** Répondre « oui » arrête le parcours immédiatement.
 - **Aucune réponse de santé ne quitte le navigateur.** L'API de paiement ne reçoit que l'offre et les thèmes ; le prix est relu côté serveur dans `data/offers.ts`.
 - **Q2 exclut l'objectif choisi en Q1**, et « Rien pour l'instant » (Q5) est exclusif des autres réponses.
-- **Q7 accepte « Je ne sais pas »** : les inductions sont alors mixtes.
+- **Une seule version audio par séance**, qui mêle images, sons et sensations. Q7 (avec « Je ne sais pas ») sert à conseiller sur quoi poser son attention.
+- **Autres formules** : sous l’offre recommandée, la personne peut acheter un autre protocole (`alternativeOffers` dans le moteur). Le Pack Combiné n’y apparaît que si un second objectif a été choisi.
 - **Pack Combiné** : 5 séances (2 par objectif + intégration en semaine 6), 6 avec la séance d'introduction pour les débutants.
 - **Animations** : l'onde et le repère « inspirez / expirez » sont coupés si `prefers-reduced-motion` est actif.
 - **Avis clients** : textes d'exemple, signalés à l'écran tant que `TESTIMONIALS_ARE_PLACEHOLDERS` vaut `true` dans `data/testimonials.ts`.

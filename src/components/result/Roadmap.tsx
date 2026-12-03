@@ -54,7 +54,7 @@ export function Roadmap({ sessions, inductionNote }: { sessions: Session[]; indu
       </ol>
 
       <p className="mt-2 max-w-2xl bg-mist/60 px-5 py-4 text-[0.95rem] leading-relaxed text-ink-soft">
-        <span className="font-medium text-ink">Vos inductions. </span>
+        <span className="font-medium text-ink">Pendant l’écoute. </span>
         {inductionNote}
       </p>
     </section>

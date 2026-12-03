@@ -168,7 +168,7 @@ function ProfileStep({ draft, update }: StepProps) {
 
       <Question
         title="Quand vous repensez à un bon souvenir, qu’est-ce qui revient en premier ?"
-        hint="Les inductions seront orientées vers ce canal. Pas de mauvaise réponse."
+        hint="On vous dira sur quoi poser votre attention pendant l’écoute. Pas de mauvaise réponse."
         optional
       >
         <SingleChoice<ChannelChoice>
