@@ -3,7 +3,7 @@ import Link from "next/link";
 export function SiteFooter() {
   return (
     <footer className="border-t border-ink/10 bg-paper">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 text-sm text-ink-soft sm:px-8 md:grid-cols-[1.2fr_1fr_1fr]">
+      <div className="shell grid gap-10 py-12 text-sm text-ink-soft md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
           <p className="font-serif text-xl text-ink">
             Hyp<span className="italic text-sage">Hyp</span>
@@ -43,7 +43,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <p className="mx-auto max-w-6xl px-5 pb-8 text-xs text-ink-soft/80 sm:px-8">
+      <p className="shell pb-8 text-xs text-ink-soft/80">
         En cas de détresse, appelez le 3114 (prévention du suicide, 24 h/24) ou le 15.
       </p>
     </footer>

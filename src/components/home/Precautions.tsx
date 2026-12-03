@@ -5,6 +5,7 @@ import { SectionHeading } from "./SectionHeading";
 
 const NOT_FOR = [
   "Un trouble psychiatrique sévère non stabilisé : schizophrénie, psychose, trouble bipolaire en phase aiguë.",
+  "Un trouble du comportement alimentaire : anorexie, boulimie, crises d’hyperphagie.",
   "Une épilepsie non équilibrée.",
   "Une situation de crise : idées suicidaires, deuil très récent, choc traumatique en cours.",
 ];
@@ -17,12 +18,12 @@ const ALWAYS = [
 
 export function Precautions() {
   return (
-    <section id="precautions" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
+    <section id="precautions" className="shell section-y">
       <SectionHeading index="04" eyebrow="Précautions">
         Ce que l’hypnose n’est pas.
       </SectionHeading>
 
-      <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-20">
+      <div className="mt-10 grid gap-12 md:mt-12 md:grid-cols-2 md:gap-16 lg:gap-20">
         <div>
           <h3 className="font-serif text-2xl">Ces séances ne sont pas pour vous si vous vivez…</h3>
           <ul className="mt-6 space-y-4">

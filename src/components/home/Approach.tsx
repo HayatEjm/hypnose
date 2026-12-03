@@ -21,7 +21,7 @@ const PRINCIPLES = [
 export function Approach() {
   return (
     <section id="approche" className="bg-forest text-paper">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
+      <div className="shell section-y">
         <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 lg:gap-20">
           <div className="flex flex-col">
             <SectionHeading index="01" eyebrow="L’approche" tone="dark">

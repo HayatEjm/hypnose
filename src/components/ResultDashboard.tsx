@@ -15,7 +15,7 @@ export function ResultDashboard({ recommendation, onRestart }: { recommendation:
   const { answers, offer, sessions, inductionNote, tabacProfile } = recommendation;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-24 md:space-y-32">
+    <div className="mx-auto max-w-5xl space-y-20 md:space-y-28">
       <Summary answers={answers} offer={offer} sessionCount={sessions.length} />
 
       <Roadmap sessions={sessions} inductionNote={inductionNote} tabacProfile={tabacProfile} />

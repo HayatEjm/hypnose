@@ -34,7 +34,7 @@ export function BreatheWithUs() {
 
   return (
     <section aria-label="Exercice de respiration" className="bg-forest text-paper">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-[1fr_1fr] md:py-32">
+      <div className="shell section-y grid items-center gap-12 md:grid-cols-[1fr_1fr]">
         <div>
           <p className="eyebrow !text-sage-pale">Une minute, là, maintenant</p>
           <h2 className="mt-4 font-serif text-4xl font-light leading-tight sm:text-5xl">

@@ -23,33 +23,33 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section id="deroulement" className="bg-sand">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
+      <div className="shell section-y">
         <SectionHeading index="03" eyebrow="Comment ça marche">
           Trois temps, <em className="text-sage">aucun</em> rendez-vous.
         </SectionHeading>
 
-        <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
+        <ol className="relative mt-10 grid gap-10 md:mt-12 md:grid-cols-3 md:gap-10">
           {/* Fil horizontal qui relie les étapes sur grand écran. */}
           <span aria-hidden className="absolute left-0 right-0 top-[0.4rem] hidden h-px bg-ink/15 md:block" />
           {STEPS.map((step, i) => (
-            <li key={step.title} className="relative pl-8 md:pl-0 md:pt-10">
+            <li key={step.title} className="relative pl-8 md:pl-0 md:pt-8">
               <span
                 aria-hidden
                 className="absolute left-0 top-1.5 size-3 rounded-full border-2 border-sage bg-sand md:top-0"
               />
               <Reveal delay={i * 150}>
               <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-soft">{step.when}</p>
-              <h3 className="mt-3 font-serif text-3xl">
+              <h3 className="mt-2 font-serif text-2xl lg:text-3xl">
                 <span className="mr-2 italic text-sage">{i + 1}.</span>
                 {step.title}
               </h3>
-              <p className="mt-4 max-w-sm leading-relaxed text-ink-soft">{step.text}</p>
+              <p className="mt-3 max-w-sm leading-relaxed text-ink-soft">{step.text}</p>
               </Reveal>
             </li>
           ))}
         </ol>
 
-        <p className="mt-16 max-w-2xl border-l-2 border-sage pl-5 font-serif text-xl italic leading-relaxed text-ink">
+        <p className="mt-10 max-w-2xl border-l-2 border-sage pl-5 font-serif text-lg italic leading-relaxed text-ink md:mt-12 lg:text-xl">
           Pourquoi plusieurs séances ? Parce qu’un chemin se trace en repassant au même endroit. Chaque écoute
           renforce un peu plus la nouvelle réponse, jusqu’à ce qu’elle devienne la plus simple.
         </p>
