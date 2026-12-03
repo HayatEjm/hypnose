@@ -51,6 +51,18 @@ export async function createCheckoutSession(request: CheckoutRequest, origin: st
       offerId: offer.id,
       primaryGoal: request.primaryGoal,
       secondaryGoal: request.secondaryGoal ?? "",
+      // Preuve des acceptations données sur le site juste avant le paiement.
+      consentedAt: new Date().toISOString(),
+      cgvVersion: request.consents.termsVersion,
+      accesImmediatRenonciationRetractation: "oui",
+      consentementObjectifDonneeSante: "oui",
+    },
+    // Rappel affiché sous le bouton « Payer » de Stripe.
+    custom_text: {
+      submit: {
+        message:
+          "En payant, vous demandez l’accès immédiat à vos séances et reconnaissez perdre votre droit de rétractation (art. L221-28 13° du Code de la consommation).",
+      },
     },
     success_url: `${origin}/merci?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/bilan`,
