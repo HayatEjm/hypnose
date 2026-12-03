@@ -21,6 +21,6 @@ export const PORTRAIT: { src: string; alt: string; credit?: string } | null = {
 
 /** Formations, telles qu'à afficher. Les mentions entre crochets sont à confirmer. */
 export const CREDENTIALS = [
-  "Maître Praticienne en hypnose ericksonienne, certifiée ICFHE [intitulé complet à confirmer]",
-  "Formée à l’accompagnement du sevrage tabagique, Institut Européen de Spécialisation au Sevrage Tabagique [à confirmer]",
+  "Maître Praticienne en hypnose ericksonienne, certifiée ICFHE [intitulé exact à confirmer]",
+  "Formée au sevrage tabagique, Institut Européen de Spécialisation au Sevrage Tabagique [à confirmer]",
 ] as const;
