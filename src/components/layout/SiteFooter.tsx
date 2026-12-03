@@ -34,6 +34,16 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/cgv" className="link-quiet">
+                Conditions générales de vente
+              </Link>
+            </li>
+            <li>
+              <Link href="/confidentialite" className="link-quiet">
+                Confidentialité
+              </Link>
+            </li>
+            <li>
               <Link href="/informations-importantes" className="link-quiet">
                 Informations importantes
               </Link>
