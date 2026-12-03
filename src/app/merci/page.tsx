@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 
 import { ButtonLink } from "@/components/ui/Button";
@@ -14,7 +15,7 @@ export default function ThanksPage() {
         attend, installez-vous, et commencez par la première.
       </p>
       <ButtonLink href="/" variant="outline" className="mt-10 self-start">
-        <span aria-hidden>←</span> Retour à l’accueil
+        <ArrowLeft aria-hidden className="size-4" strokeWidth={1.75} /> Retour à l’accueil
       </ButtonLink>
     </section>
   );

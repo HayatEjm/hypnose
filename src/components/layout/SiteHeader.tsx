@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
@@ -51,7 +52,7 @@ export function SiteHeader() {
               href="/bilan"
               className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-sage"
             >
-              Faire mon bilan <span aria-hidden>→</span>
+              Faire mon bilan <ArrowRight aria-hidden className="size-4" strokeWidth={1.75} />
             </Link>
           </nav>
         ) : (

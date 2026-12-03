@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { ResultDashboard } from "@/components/ResultDashboard";
@@ -112,13 +113,13 @@ export function AnamnesisWizard({ initialGoal }: { initialGoal?: ThemeId }) {
         <div className="mt-14 flex items-center justify-between gap-4 border-t border-ink/10 pt-6">
           {view.index > 0 ? (
             <Button variant="ghost" onClick={previous} className="-ml-5">
-              <span aria-hidden>←</span> Précédent
+              <ArrowLeft aria-hidden className="size-4" strokeWidth={1.75} /> Précédent
             </Button>
           ) : (
             <span />
           )}
           <Button type="submit" disabled={!canContinue}>
-            {isLast ? "Voir mon parcours" : "Suivant"} <span aria-hidden>→</span>
+            {isLast ? "Voir mon parcours" : "Suivant"} <ArrowRight aria-hidden className="size-4" strokeWidth={1.75} />
           </Button>
         </div>
       </form>

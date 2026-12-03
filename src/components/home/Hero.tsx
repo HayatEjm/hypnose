@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 
 import { BreathingWave } from "./BreathingWave";
@@ -21,7 +22,7 @@ export function Hero() {
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
           <ButtonLink href="/bilan" className="px-7 py-3 text-base">
-            Faire mon bilan <span aria-hidden>→</span>
+            Faire mon bilan <ArrowRight aria-hidden className="size-4" strokeWidth={1.75} />
           </ButtonLink>
           <a href="#deroulement" className="link-quiet text-[0.95rem] text-ink-soft">
             Voir comment ça se passe

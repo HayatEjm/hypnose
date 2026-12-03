@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export function BackHomeLink({ className = "" }: { className?: string }) {
@@ -6,7 +7,7 @@ export function BackHomeLink({ className = "" }: { className?: string }) {
       href="/"
       className={`inline-flex items-center gap-1.5 text-sm text-ink-soft transition-colors hover:text-ink ${className}`}
     >
-      <span aria-hidden>←</span> Retour à l’accueil
+      <ArrowLeft aria-hidden className="size-4" strokeWidth={1.75} /> Retour à l’accueil
     </Link>
   );
 }

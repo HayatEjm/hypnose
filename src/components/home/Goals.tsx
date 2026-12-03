@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { THEME_LIST } from "@/data/themes";
@@ -39,7 +40,7 @@ export function Goals() {
                   aria-hidden
                   className="text-ink-soft/50 transition-all group-hover:translate-x-1 group-hover:text-sage"
                 >
-                  →
+                  <ArrowRight className="size-4" strokeWidth={1.5} />
                 </span>
               </Link>
             </li>

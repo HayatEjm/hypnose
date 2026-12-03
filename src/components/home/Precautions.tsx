@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 
 import { SectionHeading } from "./SectionHeading";
@@ -56,7 +57,7 @@ export function Precautions() {
           Prêt·e à voir ce qui vous conviendrait&nbsp;? Le bilan ne vous engage à rien.
         </p>
         <ButtonLink href="/bilan" className="shrink-0">
-          Faire mon bilan <span aria-hidden>→</span>
+          Faire mon bilan <ArrowRight aria-hidden className="size-4" strokeWidth={1.75} />
         </ButtonLink>
       </div>
     </section>
