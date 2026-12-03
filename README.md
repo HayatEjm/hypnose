@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HypHyp · Auto-hypnose ericksonienne
 
-## Getting Started
-
-First, run the development server:
+Site Next.js (App Router, TypeScript, Tailwind CSS 4) qui recommande et vend des parcours audio d'auto-hypnose à partir d'un court bilan.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # build de production + vérification TypeScript
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Variables d'environnement
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Rôle |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Active le paiement. Sans elle, `/api/checkout` répond 503 et l'interface affiche un message doux. |
+| `NEXT_PUBLIC_SITE_URL` | URL publique, pour les redirections Stripe (sinon déduite de la requête). |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Organisation
 
-## Learn More
+```
+src/
+├─ app/                       Routes (serveur par défaut)
+│  ├─ page.tsx                Accueil
+│  ├─ bilan/page.tsx          Questionnaire + résultats (lit ?objectif= pour pré-remplir Q1)
+│  ├─ merci/, mentions-legales/
+│  └─ api/checkout/route.ts   POST typé → session Stripe Checkout
+├─ components/
+│  ├─ AnamnesisWizard.tsx     Machine à états du bilan (étapes → prévention | résultats)
+│  ├─ ResultDashboard.tsx     Assemble les blocs de la page de résultats
+│  ├─ wizard/                 Étapes, choix, barre de progression, écran de prévention
+│  ├─ result/                 Bilan, feuille de route, lecteur audio, avis, tarifs
+│  ├─ home/                   Hero + onde respiratoire, sections de l'accueil
+│  ├─ layout/                 En-tête collant, pied de page
+│  └─ ui/                     Boutons, lien de retour
+├─ data/                      Contenu éditable : thèmes, questions, offres (prix), avis
+└─ lib/
+   ├─ types.ts                Types du domaine, partagés front/back
+   ├─ recommendationEngine.ts Règles de recommandation, fonctions pures
+   ├─ checkout.ts             Contrat client ↔ API + validation de la requête
+   ├─ server/payments.ts      Stripe (server-only)
+   └─ audio/                  Paysage sonore Web Audio + hook de lecture
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Choix notables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Le filtre de sécurité (Q8) est posé en premier.** Répondre « oui » arrête le parcours immédiatement.
+- **Aucune réponse de santé ne quitte le navigateur.** L'API de paiement ne reçoit que l'offre et les thèmes ; le prix est relu côté serveur dans `data/offers.ts`.
+- **Q2 exclut l'objectif choisi en Q1**, et « Rien pour l'instant » (Q5) est exclusif des autres réponses.
+- **Q7 accepte « Je ne sais pas »** : les inductions sont alors mixtes.
+- **Pack Combiné** : 5 séances (2 par objectif + intégration en semaine 6), 6 avec la séance d'introduction pour les débutants.
+- **Animations** : l'onde et le repère « inspirez / expirez » sont coupés si `prefers-reduced-motion` est actif.
+- **Avis clients** : textes d'exemple, signalés à l'écran tant que `TESTIMONIALS_ARE_PLACEHOLDERS` vaut `true` dans `data/testimonials.ts`.

@@ -1,26 +1,105 @@
 @import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Palette HypHyp
+ * Fond blanc cassé, vert sauge, encre ardoise. Un seul neutre chaud (« sable »)
+ * pour casser la froideur des verts dans certaines sections.
+ */
+@theme {
+  --color-paper: #f7faf9;
+  --color-sand: #f1ede4;
+  --color-mist: #e3ece8;
+  --color-ink: #1e293b; /* slate-800 */
+  --color-ink-soft: #475569; /* slate-600 */
+  --color-sage: #0f766e; /* teal-700 */
+  --color-moss: #047857; /* emerald-700 */
+  --color-sage-pale: #cfe3dc;
+
+  --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --header-h: 4.25rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "kern";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-sage-pale);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sage);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Petites capitales espacées pour les surtitres. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sage);
+}
+
+/* Lien souligné à l'ancienne : fin, décalé, qui s'épaissit au survol. */
+@utility link-quiet {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  transition: text-decoration-color 150ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Respiration : 10 s par cycle, 5 s d'inspiration, 5 s d'expiration.        */
+/* -------------------------------------------------------------------------- */
+@theme {
+  --animate-breathe: breathe 10s ease-in-out infinite;
+  --animate-drift: drift 48s linear infinite;
+  --animate-breathe-in: cue-in 10s ease-in-out infinite;
+  --animate-breathe-out: cue-out 10s ease-in-out infinite;
+
+  @keyframes breathe {
+    0%, 100% { transform: translateY(18px) scaleY(0.7); }
+    50% { transform: translateY(-22px) scaleY(1.15); }
+  }
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes cue-in {
+    0%, 45% { opacity: 1; }
+    50%, 95% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes cue-out {
+    0%, 45% { opacity: 0; }
+    50%, 95% { opacity: 1; }
+    100% { opacity: 0; }
+  }
 }
