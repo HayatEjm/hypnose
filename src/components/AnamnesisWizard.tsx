@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { ResultDashboard } from "@/components/ResultDashboard";
+import { WellbeingNotice } from "@/components/ui/WellbeingNotice";
 import { BackHomeLink } from "@/components/ui/BackHomeLink";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/wizard/ProgressBar";
@@ -129,6 +130,7 @@ export function AnamnesisWizard({ initialGoal }: { initialGoal?: ThemeId }) {
       </form>
 
       <BackHomeLink className="mt-10" />
+      <WellbeingNotice className="mt-10 border-t border-ink/10 pt-6" />
     </div>
   );
 }

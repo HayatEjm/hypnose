@@ -11,7 +11,6 @@ const ANCHORS = [
   { href: "#approche", label: "L’approche ericksonienne" },
   { href: "#objectifs", label: "Objectifs" },
   { href: "#deroulement", label: "Comment ça marche" },
-  { href: "#precautions", label: "Précautions" },
 ] as const;
 
 export function SiteHeader() {

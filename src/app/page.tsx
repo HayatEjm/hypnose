@@ -1,9 +1,9 @@
+import { ClosingCta } from "@/components/home/ClosingCta";
 import { BreatheWithUs } from "@/components/decor/BreatheWithUs";
 import { Approach } from "@/components/home/Approach";
 import { Goals } from "@/components/home/Goals";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
-import { Precautions } from "@/components/home/Precautions";
 
 export default function HomePage() {
   return (
@@ -13,7 +13,7 @@ export default function HomePage() {
       <Goals />
       <BreatheWithUs />
       <HowItWorks />
-      <Precautions />
+      <ClosingCta />
     </>
   );
 }

@@ -4,6 +4,7 @@ import { Check, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/Button";
+import { WellbeingNotice } from "@/components/ui/WellbeingNotice";
 import { BackHomeLink } from "@/components/ui/BackHomeLink";
 import { OFFERS, formatPrice } from "@/data/offers";
 
@@ -127,6 +128,7 @@ export function Pricing({
       <p role="status" aria-live="polite" className="mt-5 min-h-6 text-sm text-ink-soft">
         {message}
       </p>
+      <WellbeingNotice className="mt-2 max-w-2xl" />
 
       <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-ink/10 pt-8">
         <Button variant="outline" onClick={onRestart}>

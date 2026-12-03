@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { WELLBEING_NOTICE } from "@/components/ui/WellbeingNotice";
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-ink/10 bg-paper">
@@ -15,11 +17,7 @@ export function SiteFooter() {
 
         <div>
           <p className="eyebrow">À savoir</p>
-          <ul className="mt-3 space-y-2 leading-relaxed">
-            <li>Pratique de bien-être, sans visée médicale.</li>
-            <li>Ne remplace ni un diagnostic, ni un traitement.</li>
-            <li>Ne pas écouter en conduisant ou en utilisant une machine.</li>
-          </ul>
+          <p className="mt-3 max-w-xs leading-relaxed">{WELLBEING_NOTICE}</p>
         </div>
 
         <div>
@@ -36,8 +34,8 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/#precautions" className="link-quiet">
-                Précautions d’usage
+              <Link href="/informations-importantes" className="link-quiet">
+                Informations importantes
               </Link>
             </li>
             <li>
