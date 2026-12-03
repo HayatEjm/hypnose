@@ -13,8 +13,9 @@ export const ABOUT_IS_DRAFT = true;
  */
 export const PORTRAIT: { src: string; alt: string; credit?: string } | null = {
   // « Back view of woman standing near sea », Zack Minor, licence Unsplash (gratuite, usage commercial autorisé).
-  src: "https://images.unsplash.com/photo-1429280064633-adb9d2bea577?fm=jpg&q=80&w=2000",
-  alt: "Une femme de dos, debout sur le sable, regarde la mer.",
+  // Recadrée en portrait 4:5 (1600×2000) ; Next la sert en AVIF/WebP à la bonne taille.
+  src: "/images/qui-suis-je.jpg",
+  alt: "Une femme de dos, les cheveux tressés, regarde la mer depuis la plage.",
   credit: "Photo : Zack Minor, Unsplash",
 };
 

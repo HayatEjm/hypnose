@@ -4,8 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   images: {
-    // Photo de la page « Qui suis-je » (licence Unsplash, usage commercial autorisé).
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    formats: ["image/avif", "image/webp"],
   },
   partialPrefetching: true,
   turbopack: {
