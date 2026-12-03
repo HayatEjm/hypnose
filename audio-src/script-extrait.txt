@@ -1,0 +1,28 @@
+# Extrait de séance : script de la voix.
+# Une ligne = une phrase. Le nombre après | = silence en secondes après la phrase.
+Bonjour.|1.6
+Vous pouvez commencer par vous installer, de la façon qui vous convient le mieux.|2.2
+Sur une chaise, sur un lit... peu importe.|2.2
+Et si vous le souhaitez, vous pouvez laisser vos yeux se fermer. Maintenant, ou un peu plus tard.|3
+Il n'y a rien à faire de particulier.|1.6
+Rien à réussir.|3.2
+Vous pouvez simplement remarquer votre respiration.|1.8
+L'air qui entre.|3.2
+Et l'air qui sort.|3.6
+Sans chercher à la changer.|2.6
+Peut-être que vous remarquez le poids de votre corps, là où il est posé.|2.6
+Ou les sons autour de vous, qui vont, et qui viennent.|2.6
+Et chacun de ces sons peut vous accompagner, un peu plus loin, à l'intérieur.|3.6
+Je ne sais pas exactement à quel moment vous allez remarquer que quelque chose se détend.|2.2
+Peut-être dans les épaules.|2.2
+Peut-être dans le visage.|2.2
+Ou peut-être ailleurs, à un endroit qui n'appartient qu'à vous.|3.6
+Et pendant que cette détente prend sa place, à son rythme,|1.4
+une partie de vous peut continuer à écouter ma voix,|1.8
+pendant qu'une autre partie se repose déjà.|4.2
+Vous pouvez rester là, un moment.|2.6
+Ce moment vous appartient.|4.2
+Et lorsque vous le déciderez, en prenant tout votre temps,|1.4
+vous pourrez revenir ici, en emportant avec vous un peu de ce calme.|3.2
+C'était un avant-goût de vos séances.|1.6
+La suite vous attend.|3

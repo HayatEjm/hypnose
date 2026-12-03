@@ -1,14 +1,18 @@
 "use client";
 
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { LoaderCircle, Pause, Play, RotateCcw } from "lucide-react";
 import type { KeyboardEvent, PointerEvent } from "react";
 
-import { formatClock, useSoundscapePlayer } from "@/lib/audio/useSoundscapePlayer";
+import { formatClock, useAudioPlayer } from "@/lib/audio/useAudioPlayer";
+
+/** Généré par audio-src/build_extrait.py. */
+const EXCERPT_SRC = "/audio/extrait-seance.mp3";
+const EXCERPT_SECONDS = 154;
 
 export function AudioPreview() {
-  const { state, elapsed, duration, toggle, seek } = useSoundscapePlayer();
+  const { state, elapsed, duration, toggle, seek } = useAudioPlayer(EXCERPT_SRC, EXCERPT_SECONDS);
   const progress = elapsed / duration;
-  const playing = state === "playing";
+  const playing = state === "playing" || state === "loading";
 
   function seekFromPointer(event: PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -24,18 +28,18 @@ export function AudioPreview() {
     event.preventDefault();
   }
 
-  const Icon = state === "ended" ? RotateCcw : playing ? Pause : Play;
+  const Icon = state === "loading" ? LoaderCircle : state === "ended" ? RotateCcw : playing ? Pause : Play;
   const label = state === "ended" ? "Réécouter l’extrait" : playing ? "Mettre en pause" : "Écouter l’extrait";
 
   return (
     <figure className="bg-ink px-6 py-7 text-paper sm:px-8">
       <figcaption className="flex items-baseline justify-between gap-4">
-        <span className="font-serif text-xl">Un avant-goût, deux minutes</span>
+        <span className="font-serif text-xl">Les premières minutes d’une séance</span>
         <span className="text-xs uppercase tracking-[0.16em] text-paper/60">Casque conseillé</span>
       </figcaption>
       <p className="mt-2 max-w-md text-sm leading-relaxed text-paper/70">
-        L’ambiance sonore qui porte les séances, sans la voix. Elle respire lentement : laissez votre souffle
-        la suivre, si vous en avez envie.
+        Installez-vous, fermez les yeux si vous en avez envie, et laissez la voix vous guider. Le fond sonore
+        respire lentement, au même rythme que l’onde du site.
       </p>
 
       <div className="mt-7 flex items-center gap-5">
@@ -45,7 +49,10 @@ export function AudioPreview() {
           aria-label={label}
           className="grid size-14 shrink-0 place-items-center rounded-full bg-paper text-ink transition-transform hover:scale-105 active:scale-95"
         >
-          <Icon className={`size-5 ${!playing && state !== "ended" ? "translate-x-px" : ""}`} strokeWidth={2.2} />
+          <Icon
+            className={`size-5 ${state === "loading" ? "animate-spin" : ""} ${!playing && state !== "ended" ? "translate-x-px" : ""}`}
+            strokeWidth={2.2}
+          />
         </button>
 
         <div className="flex-1">
@@ -77,6 +84,7 @@ export function AudioPreview() {
           </p>
         </div>
       </div>
+      <p className="mt-5 text-xs text-paper/45">Voix de synthèse, en attendant l’enregistrement définitif.</p>
     </figure>
   );
 }

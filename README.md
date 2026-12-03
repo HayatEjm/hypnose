@@ -52,3 +52,9 @@ src/
 - **Ambiance** : grain de papier global, disque sable qui respire dans le hero, dessins au trait par objectif (`components/decor`), cercle de respiration interactif et apparitions douces au défilement.
 - **Animations** : l’onde, le disque, le cercle et les apparitions sont coupés si `prefers-reduced-motion` est actif.
 - **Avis clients** : textes d'exemple, signalés à l'écran tant que `TESTIMONIALS_ARE_PLACEHOLDERS` vaut `true` dans `data/testimonials.ts`.
+
+## Extrait audio
+
+`public/audio/extrait-seance.mp3` (≈ 2 min 30) est généré par `audio-src/build_extrait.py` à partir de `audio-src/script-extrait.txt` :
+voix de synthèse [Piper](https://github.com/rhasspy/piper), voix française « siwis » (licence CC-BY 4.0, à créditer), adoucie avec ffmpeg, mixée avec un fond sonore qui respire sur 10 s.
+Pour passer à une voix humaine ou à une autre synthèse, enregistrez `voix.wav` puis lancez le script avec `--voice-wav voix.wav`.
